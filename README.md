@@ -67,3 +67,12 @@ Executes a real `langgraph.graph.StateGraph` powered by `ChatGroq` in background
 
 ### 5. PDF Report Export (`backend/app/pdf_export.py`)
 - Renders the structured `AnalysisReport` (executive summary, overall risk score, compliance status, evaluation metrics, risk breakdown table, and severity-coded findings with evidence quotes) into a multi-page A4 PDF using **PyMuPDF `Story`** without extra heavy PDF dependencies.
+
+## Frontend Dashboard (`frontend/src/`)
+
+Built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **Lucide Icons** in a responsive light theme:
+- `UploadZone.tsx`: Drag-and-drop PDF upload with size validation and indexing feedback.
+- `AgentProgress.tsx`: Live 4-step LangGraph pipeline tracker polled while analysis runs.
+- `RiskCharts.tsx`: SVG radial risk gauge, category risk bars, and severity counts.
+- `ReportView.tsx`: Executive summary, compliance badge, entity tags, evaluation metrics, severity-filterable findings, and one-click PDF download.
+- `ChatPanel.tsx`: Document-specific RAG chat with starter prompts, retrieved source snippets, similarity scores, and per-answer evaluation badges.
