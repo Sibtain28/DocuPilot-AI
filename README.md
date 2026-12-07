@@ -40,3 +40,9 @@ The FastAPI service lives in `backend/app/` and is configured via `pydantic-sett
 - `FASTEMBED_MODEL`: Default `BAAI/bge-small-en-v1.5` (lightweight ONNX embeddings suited for 512 MB free-tier instances).
 - `DATA_DIR`: Default `/tmp/docupilot_data` to align with Render's ephemeral filesystem.
 - `CORS_ORIGINS`: Comma-separated allowed origins (includes `https://docu-pilot-ai-tan.vercel.app` and `http://localhost:3000`).
+
+## Core Pipeline
+
+### 1. PDF Extraction & Optional OCR (`backend/app/pdf_processor.py`)
+- Opens uploaded PDFs in-memory using **PyMuPDF (`fitz`)** and extracts text per page (`PageText`).
+- Detects sparse/scanned pages (`< 30` characters) and automatically falls back to **Tesseract OCR** (`pytesseract`) at 200 DPI when `tesseract` is available on the host (e.g., via `backend/Dockerfile`).
