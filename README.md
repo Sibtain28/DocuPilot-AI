@@ -76,3 +76,16 @@ Built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **Lucid
 - `RiskCharts.tsx`: SVG radial risk gauge, category risk bars, and severity counts.
 - `ReportView.tsx`: Executive summary, compliance badge, entity tags, evaluation metrics, severity-filterable findings, and one-click PDF download.
 - `ChatPanel.tsx`: Document-specific RAG chat with starter prompts, retrieved source snippets, similarity scores, and per-answer evaluation badges.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/health` | Service status, Groq configuration, model, and OCR availability |
+| `POST` | `/documents/upload` | Upload PDF, extract pages (with OCR fallback), and build FAISS index |
+| `GET` | `/documents` | List uploaded documents sorted by creation time |
+| `GET` | `/documents/{doc_id}` | Fetch document metadata, active LangGraph node, and report |
+| `POST` | `/documents/{doc_id}/analyze` | Trigger background 4-node LangGraph analysis workflow |
+| `POST` | `/documents/{doc_id}/chat` | Ask document-grounded RAG questions with page citations |
+| `GET` | `/documents/{doc_id}/export` | Download formatted multi-page PDF intelligence report |
+| `DELETE` | `/documents/{doc_id}` | Remove document metadata and FAISS index from storage |
