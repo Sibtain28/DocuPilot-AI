@@ -57,3 +57,10 @@ Executes a real `langgraph.graph.StateGraph` powered by `ChatGroq` in background
 2. **`compliance`**: Audits regulatory, privacy, and policy clauses (GDPR, SOC 2, governing law) with page citations and quotes.
 3. **`risk_analysis`**: Scores four risk categories (`0–100`) — *Legal & Liability*, *Compliance & Privacy*, *Financial & Commercial*, and *Operational & Security* — and flags findings with severity levels (`critical`, `high`, `medium`, `low`).
 4. **`report_generation`**: Synthesizes the executive summary, merges findings, computes overall risk score/severity, and runs quality evaluation.
+
+### 4. Document-Specific RAG Q&A & Evaluation (`backend/app/rag.py`, `backend/app/evaluation.py`)
+- Retrieves top-`k` FAISS chunks for the selected document and prompts `ChatGroq` to answer strictly from excerpts with inline `[Page N]` citations.
+- Computes three automated **LLM Evaluation Metrics** (`0.0–1.0`) for both reports and chat answers:
+  - **Retrieval Relevance**: Mean cosine similarity of retrieved FAISS chunks.
+  - **Citation Coverage**: Share of findings/answers backed by valid page citations and evidence.
+  - **Structured Output Validity**: Schema compliance of parsed LLM JSON responses.
