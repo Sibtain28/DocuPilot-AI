@@ -50,3 +50,10 @@ The FastAPI service lives in `backend/app/` and is configured via `pydantic-sett
 ### 2. Chunking & FAISS Vector Indexing (`backend/app/vector_store.py`)
 - Splits extracted page text into 1,000-character chunks with 150-character overlap via `RecursiveCharacterTextSplitter`, preserving `page` metadata.
 - Embeds chunks using **FastEmbed** (`BAAI/bge-small-en-v1.5`), L2-normalizes vectors, and stores them in a per-document **FAISS `IndexFlatIP`** index (`index.faiss` + `chunks.json`) for cosine-similarity retrieval.
+
+### 3. LangGraph 4-Node Analysis Workflow (`backend/app/workflow.py`)
+Executes a real `langgraph.graph.StateGraph` powered by `ChatGroq` in background tasks with live node progress tracking:
+1. **`extraction`**: Retrieves key opening & obligation chunks and extracts document type, key entities, and core obligations.
+2. **`compliance`**: Audits regulatory, privacy, and policy clauses (GDPR, SOC 2, governing law) with page citations and quotes.
+3. **`risk_analysis`**: Scores four risk categories (`0–100`) — *Legal & Liability*, *Compliance & Privacy*, *Financial & Commercial*, and *Operational & Security* — and flags findings with severity levels (`critical`, `high`, `medium`, `low`).
+4. **`report_generation`**: Synthesizes the executive summary, merges findings, computes overall risk score/severity, and runs quality evaluation.
