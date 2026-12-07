@@ -30,3 +30,13 @@ FastAPI Backend (Render)
    ├── Document RAG QA + LLM Evaluation Metrics
    └── PyMuPDF Story ──▶ Exportable PDF Intelligence Report
 ```
+
+## Backend Structure & Configuration
+
+The FastAPI service lives in `backend/app/` and is configured via `pydantic-settings` (`backend/app/config.py`):
+
+- `GROQ_API_KEY`: Groq API key for LLM inference (read from `.env` locally or Render environment variables in production).
+- `GROQ_MODEL`: Default `openai/gpt-oss-120b`.
+- `FASTEMBED_MODEL`: Default `BAAI/bge-small-en-v1.5` (lightweight ONNX embeddings suited for 512 MB free-tier instances).
+- `DATA_DIR`: Default `/tmp/docupilot_data` to align with Render's ephemeral filesystem.
+- `CORS_ORIGINS`: Comma-separated allowed origins (includes `https://docu-pilot-ai-tan.vercel.app` and `http://localhost:3000`).
