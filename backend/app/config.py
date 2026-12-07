@@ -13,13 +13,21 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-120b"
     fastembed_model: str = "BAAI/bge-small-en-v1.5"
     data_dir: Path = Path("/tmp/docupilot_data")
-    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    cors_origins: str = "https://docu-pilot-ai-tan.vercel.app,http://localhost:3000,http://127.0.0.1:3000"
     max_file_size_mb: int = 20
 
     @property
     def cors_origin_list(self) -> list[str]:
-        origins = [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
-        return origins or ["*"]
+        default_origins = [
+            "https://docu-pilot-ai-tan.vercel.app",
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+        ]
+        env_origins = [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
+        if "*" in env_origins:
+            return ["*"]
+        merged = list(dict.fromkeys([*default_origins, *env_origins]))
+        return merged
 
 
 settings = Settings()
