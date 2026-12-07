@@ -46,3 +46,7 @@ The FastAPI service lives in `backend/app/` and is configured via `pydantic-sett
 ### 1. PDF Extraction & Optional OCR (`backend/app/pdf_processor.py`)
 - Opens uploaded PDFs in-memory using **PyMuPDF (`fitz`)** and extracts text per page (`PageText`).
 - Detects sparse/scanned pages (`< 30` characters) and automatically falls back to **Tesseract OCR** (`pytesseract`) at 200 DPI when `tesseract` is available on the host (e.g., via `backend/Dockerfile`).
+
+### 2. Chunking & FAISS Vector Indexing (`backend/app/vector_store.py`)
+- Splits extracted page text into 1,000-character chunks with 150-character overlap via `RecursiveCharacterTextSplitter`, preserving `page` metadata.
+- Embeds chunks using **FastEmbed** (`BAAI/bge-small-en-v1.5`), L2-normalizes vectors, and stores them in a per-document **FAISS `IndexFlatIP`** index (`index.faiss` + `chunks.json`) for cosine-similarity retrieval.
