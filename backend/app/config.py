@@ -1,0 +1,26 @@
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    groq_api_key: str = ""
+    groq_model: str = "llama-3.3-70b-versatile"
+    fastembed_model: str = "BAAI/bge-small-en-v1.5"
+    data_dir: Path = Path("/tmp/docupilot_data")
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    max_file_size_mb: int = 20
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        origins = [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        return origins or ["*"]
+
+
+settings = Settings()
+settings.data_dir.mkdir(parents=True, exist_ok=True)
