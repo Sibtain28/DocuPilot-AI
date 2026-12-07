@@ -106,24 +106,12 @@ def generate_report_pdf(doc: DocumentMetadata) -> bytes:
     </html>
     """
 
+    import io
     story = fitz.Story(html=html_content)
-    writer = fitz.DocumentWriter( fitz.MemoryBuffer() ) if hasattr(fitz, "MemoryBuffer") else None
-
-    # Standard in-memory PDF generation via Story.write_with_document
-    out_doc = fitz.open()
     mediabox = fitz.paper_rect("a4")
     where = mediabox + (36, 36, -36, -36)
 
-    more = True
-    while more:
-        device = out_doc.new_page(width=mediabox.width, height=mediabox.height)
-        # Note: Story.place returns (more, filled) on a rect; we draw via story.draw(page_dev)
-        break
-
-    # Cleanest PyMuPDF Story -> bytes pattern using Temporary/BytesIO buffer via DocumentWriter
-    import io
     buf = io.BytesIO()
-    out_doc.close()
     doc_writer = fitz.DocumentWriter(buf)
     more = True
     while more:

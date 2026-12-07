@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     )
 
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "openai/gpt-oss-120b"
     fastembed_model: str = "BAAI/bge-small-en-v1.5"
     data_dir: Path = Path("/tmp/docupilot_data")
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
@@ -18,7 +18,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        origins = [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        origins = [o.strip().rstrip("/") for o in self.cors_origins.split(",") if o.strip()]
         return origins or ["*"]
 
 

@@ -258,8 +258,8 @@ def build_analysis_graph(progress_cb: Optional[Callable[[str], None]] = None):
         breakdown: list[RiskBreakdown] = []
         for b in risk.get("risk_breakdown") or []:
             if isinstance(b, dict):
-                score = max(0, min(100, int(b.get("score") or 0)))
-                count = max(0, int(b.get("finding_count") or 0))
+                score = max(0, min(100, int(float(b.get("score") or 0))))
+                count = max(0, int(float(b.get("finding_count") or 0)))
                 breakdown.append(
                     RiskBreakdown(
                         category=str(b.get("category") or "General"),
