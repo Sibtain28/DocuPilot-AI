@@ -111,3 +111,19 @@ npm run dev
 ```
 
 Open `http://localhost:3000` to upload a PDF, run the LangGraph workflow, export the PDF report, and chat with the document.
+
+## Production Deployment (Render + Vercel Free Tier)
+
+### Backend on Render
+- Uses `render.yaml` (`rootDir: backend`, `PYTHON_VERSION: 3.12.6`, `backend/.python-version`, `faiss-cpu==1.12.0`, `healthCheckPath: /health`) or `backend/Dockerfile` (`python:3.12-slim` + `tesseract-ocr`).
+- Set environment variables in Render:
+  - `GROQ_API_KEY`: Your Groq API key
+  - `GROQ_MODEL`: `openai/gpt-oss-120b`
+  - `FASTEMBED_MODEL`: `BAAI/bge-small-en-v1.5`
+  - `DATA_DIR`: `/tmp/docupilot_data`
+  - `CORS_ORIGINS`: `https://docu-pilot-ai-tan.vercel.app`
+- *Note:* Render's free-tier filesystem is ephemeral; uploaded documents reset when the instance spins down.
+
+### Frontend on Vercel
+- Import the repository with **Root Directory** set to `frontend`.
+- Set `NEXT_PUBLIC_API_URL=https://docu-pilot-ai-1kft.onrender.com` and deploy.
