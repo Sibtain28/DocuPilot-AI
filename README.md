@@ -64,3 +64,6 @@ Executes a real `langgraph.graph.StateGraph` powered by `ChatGroq` in background
   - **Retrieval Relevance**: Mean cosine similarity of retrieved FAISS chunks.
   - **Citation Coverage**: Share of findings/answers backed by valid page citations and evidence.
   - **Structured Output Validity**: Schema compliance of parsed LLM JSON responses.
+
+### 5. PDF Report Export (`backend/app/pdf_export.py`)
+- Renders the structured `AnalysisReport` (executive summary, overall risk score, compliance status, evaluation metrics, risk breakdown table, and severity-coded findings with evidence quotes) into a multi-page A4 PDF using **PyMuPDF `Story`** without extra heavy PDF dependencies.
