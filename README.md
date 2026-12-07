@@ -89,3 +89,25 @@ Built with **Next.js App Router**, **TypeScript**, **Tailwind CSS**, and **Lucid
 | `POST` | `/documents/{doc_id}/chat` | Ask document-grounded RAG questions with page citations |
 | `GET` | `/documents/{doc_id}/export` | Download formatted multi-page PDF intelligence report |
 | `DELETE` | `/documents/{doc_id}` | Remove document metadata and FAISS index from storage |
+
+## Local Development
+
+### 1. Backend (FastAPI + Python 3.12)
+```bash
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # Set GROQ_API_KEY
+uvicorn app.main:app --reload --port 8000
+```
+
+### 2. Frontend (Next.js)
+```bash
+cd frontend
+npm install
+cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:8000
+npm run dev
+```
+
+Open `http://localhost:3000` to upload a PDF, run the LangGraph workflow, export the PDF report, and chat with the document.
